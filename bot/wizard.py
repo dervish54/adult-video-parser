@@ -45,11 +45,6 @@ from parsers.seduced import SeducedParser
 from parsers.stuffer import StufferParser
 
 router = Router()
-# Sources blocked before visual video verification stay out of the bot registry.
-UNVERIFIED_SOURCES = {
-    "promptchan": "Safe Mode and signup gates prevent visual video verification",
-    "realfakegirls": "Tested public feeds contained images; no video resources found",
-}
 PARSERS = {
     "ourdream": OurDreamParser(timeout=REQUEST_TIMEOUT),
     "goloveai": GoLoveAIParser(timeout=REQUEST_TIMEOUT),

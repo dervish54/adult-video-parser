@@ -68,7 +68,8 @@ def main():
     batch = json.loads(args.batch.read_text(encoding="utf-8"))
     updated = import_weekly_counts(batch, original)
     catalog = build_catalog(updated)
-    assert all(updated[site] == data for site, data in original.items() if site != "civitai_red")
+    if not all(updated[site] == data for site, data in original.items() if site != "civitai_red"):
+        raise ValueError("Import modified another source catalog")
     _write_atomic(source_path, updated)
     _write_atomic(args.data_dir / "catalog.json", catalog)
     print("Imported", len(batch["tags"]), "verified historical RED counts")

@@ -349,8 +349,7 @@ class SeducedParser(BaseParser):
             videos = [v for v in videos if v.date and v.date >= date_from]
 
         page = videos[:limit]
-        # discover does NOT paginate: pageParam=0,1,2 return the identical ten
-        # rows and 3+ return none, so there is no honest next page to hand out.
+        # Pagination is unavailable for this endpoint.
         # `More` stays disabled for this source rather than repeating page 1.
         return SearchResult(videos=page, next_cursor="")
 

@@ -433,14 +433,19 @@ class CivitaiRedParser(BaseParser):
             if cursor:
                 try:
                     saved = json.loads(cursor)
-                    assert saved["version"] == 1 and saved["order"] == order
-                    assert saved["tag_ids"] == tag_ids
-                    assert set(saved["streams"]) == {str(i) for i in tag_ids}
-                    assert type(saved["next_stream"]) is int and 0 <= saved["next_stream"] < len(tag_ids)
+                    if not (saved["version"] == 1 and saved["order"] == order):
+                        raise ValueError("Invalid tag cursor state")
+                    if not (saved["tag_ids"] == tag_ids):
+                        raise ValueError("Invalid tag cursor state")
+                    if not (set(saved["streams"]) == {str(i) for i in tag_ids}):
+                        raise ValueError("Invalid tag cursor state")
+                    if not (type(saved["next_stream"]) is int and 0 <= saved["next_stream"] < len(tag_ids)):
+                        raise ValueError("Invalid tag cursor state")
                     for stream in saved["streams"].values():
-                        assert isinstance(stream["cursor"], str) and type(stream["done"]) is bool
+                        if not (isinstance(stream["cursor"], str) and type(stream["done"]) is bool):
+                            raise ValueError("Invalid tag cursor state")
                     state = saved
-                except (AssertionError, ValueError, KeyError, TypeError, AttributeError):
+                except (ValueError, KeyError, TypeError, AttributeError):
                     return SearchResult([], skip_reason="tag cursor is invalid or does not match this search")
             start = state["next_stream"]
             indices = [(start + offset) % len(tag_ids) for offset in range(len(tag_ids))]

@@ -7,7 +7,6 @@ from parsers.civitaiarchive import parse_model_video
 from parsers.createporn import parse_episode
 from parsers.madeporn import MadepornParser
 from parsers.ourdream import parse_explore_videos
-from parsers.realfakegirls import parse_post as parse_realfakegirls
 from parsers.seduced import parse_generation
 from parsers.spicygen import parse_video as parse_spicygen
 from parsers.stuffer import parse_item as parse_stuffer
@@ -58,12 +57,10 @@ def test_stuffer_marks_views_only_when_media_field_is_present():
     assert parse_stuffer({"id": 2}).views_metadata_available is False
 
 
-def test_madeporn_and_realfakegirls_mark_explicit_media_counts():
+def test_madeporn_mark_explicit_media_counts():
     madeporn = MadepornParser.parse_item({"ID": "x", "Likes": 0})
-    realfakegirls = parse_realfakegirls({"slug": "x", "upvoteCount": 0})
 
     assert madeporn.likes_metadata_available is True
-    assert realfakegirls.likes_metadata_available is True
 
 
 def test_aibooru_score_is_explicitly_available_proxy_metric():

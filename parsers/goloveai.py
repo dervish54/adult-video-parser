@@ -149,6 +149,5 @@ class GoLoveAIParser(BaseParser):
         return SearchResult(videos=parse_profiles(profiles), next_cursor=next_cursor)
 
     async def fetch_catalog_tags(self) -> list[tuple[str, int, int]]:
-        # The site exposes tags on individual profiles, but no weekly video-tag
-        # counts. Do not invent population values for the shared ranked catalog.
+        # Weekly video-tag counts are unavailable.
         return []

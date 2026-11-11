@@ -24,16 +24,6 @@ def test_filter_defaults_all_sources_on():
     assert f["min_likes"] == 0
 
 
-def test_unverified_promptchan_is_not_registered_as_a_video_source():
-    from bot.wizard import PARSERS
-
-    assert "promptchan" not in PARSERS
-
-
-def test_realfakegirls_without_video_evidence_is_not_registered_as_a_video_source():
-    from bot.wizard import PARSERS
-
-    assert "realfakegirls" not in PARSERS
 
 
 def test_civitai_red_is_registered_as_a_distinct_source():
@@ -54,10 +44,9 @@ def test_video_result_discloses_when_site_does_not_return_full_tag_metadata():
 
 
 def test_stuffer_is_registered_after_video_and_nsfw_verification():
-    from bot.wizard import PARSERS, UNVERIFIED_SOURCES
+    from bot.wizard import PARSERS
 
     assert PARSERS["stuffer"].site == "stuffer"
-    assert "stuffer" not in UNVERIFIED_SOURCES
 
 
 def test_seduced_is_registered_after_three_video_checks():

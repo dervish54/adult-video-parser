@@ -17,7 +17,7 @@ chmod 600 .env
 mkdir -p data
 ```
 
-Set `BOT_TOKEN` in `.env` to the token issued by Telegram BotFather. Set `ALLOWED_USER_IDS` to a comma-separated list of Telegram user IDs to restrict access. An empty list permits all users. Set `CIVITAI_API_TOKEN` if you use the Civitai integrations.
+Set `BOT_TOKEN` in `.env` to the token issued by Telegram BotFather. Set `ALLOWED_USER_IDS` to a comma-separated list of Telegram user IDs to restrict access. An empty list denies access to all users. Set `CIVITAI_API_TOKEN` if you use the Civitai integrations.
 
 Start the bot from the repository root:
 
@@ -50,7 +50,7 @@ The service starts at boot and restarts after the process exits. Back up `data/`
 
 Blurred export previews use ImageKit. Set `IMAGEKIT_PRIVATE_KEY` and your own `IMAGEKIT_URL_ENDPOINT`. FFmpeg provides frame extraction when no poster is available. Google Sheets export needs a service-account credential file at `data/google_service_account.json` and access settings at `data/google_sheets_access.json`; see `services/google_sheets_export.py` for the accepted fields. These files contain private configuration and must not be committed. Local spreadsheet export and normal search do not require Google credentials.
 
-Some sources use cookies stored in `data/`. A fresh installation has no authenticated source sessions. Configure only accounts and sources that you are authorized to access. Playwright is used only for the optional RealFakeGirls login helper; install its browser with `.venv/bin/python -m playwright install chromium` if you use that helper.
+Some sources use cookies stored in `data/`. A fresh installation has no authenticated source sessions. Configure only accounts and sources that you are authorized to access.
 
 Pinned Civitai Red tags are configured in `config/source_menus/civitai_red_pinned_tags.json`. The catalog refreshes at startup when stale and daily at `CATALOG_REFRESH_HOUR`, using the host timezone.
 
@@ -60,8 +60,4 @@ Pinned Civitai Red tags are configured in `config/source_menus/civitai_red_pinne
 .venv/bin/python -m pytest -q
 ```
 
-Parsers are in `parsers/`, Telegram menus are in `bot/`, shared filtering and export code are in `services/`, and file stores are in `stores/`. Add tests for changed behavior. Keep credentials, cookies, runtime data, and captured private responses out of contributions. Report security issues privately to the repository owner; do not include credentials in public issues.
-
-## License
-
-No license is provided.
+Parsers are in `parsers/`, Telegram menus are in `bot/`, shared filtering and export code are in `services/`, and file stores are in `stores/`. Keep credentials, cookies, runtime data, and captured private responses out of contributions.

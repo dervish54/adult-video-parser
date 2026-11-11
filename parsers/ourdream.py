@@ -32,8 +32,7 @@ VIDEO_CATEGORY_SLUGS = frozenset({
 
 
 def build_params(tags: list[str], filters: dict, cursor: str = "") -> dict:
-    # A live comparison showed that the SSR payload is identical with and without
-    # ?tag=. Keep site filtering client-side until a server-side contract is verified.
+    # Tag filtering is applied client-side.
     return {}
 
 
