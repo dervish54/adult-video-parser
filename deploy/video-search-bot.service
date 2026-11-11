@@ -1,0 +1,19 @@
+[Unit]
+Description=Telegram video search bot
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=video-bot
+Group=video-bot
+WorkingDirectory=/opt/video-search-bot
+ExecStart=/opt/video-search-bot/.venv/bin/python -m bot
+Restart=always
+RestartSec=10
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
